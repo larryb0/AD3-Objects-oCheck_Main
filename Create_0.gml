@@ -1,27 +1,69 @@
 enum CLASS {
 	NPC,
 	OBJECT,
+	PRODUCE,
 	UNDEFINED
 }
 
 target_type = CLASS.UNDEFINED;
 
 state_live = function () {
-	if (instance_exists(po_NPC)) {
+	mouse_left = mouse_check_button_pressed(mb_left);
+	
+	if (instance_exists(po_NPC) || instance_exists(po_Produce)) {
 		if (place_meeting(x,y,po_NPC)) {
 			target_type = CLASS.NPC;
-			//show_debug_message("NPC")
+		}
+		else if (place_meeting(x,y,po_Produce)) {
+			target_type = CLASS.PRODUCE;
+			if (mouse_left) {
+				if (place_meeting(x,y,oApples)) {
+					oApples.image_index++;
+				}
+			}
 		}
 		else {
 			target_type = CLASS.UNDEFINED;
-			//show_debug_message("UNDEFINED")
 		}
 	}
-	if (instance_exists(po_Produce)) {
-		if (place_meeting(x,y,po_Produce)) {
-			target_type = CLASS.OBJECT;
-		}
+	else {
+		
 	}
+	
+	//switch (target_type) {
+	//	case CLASS.NPC :
+			
+	//	break;
+		
+	//	case CLASS.PRODUCE :
+	//		if (left_mouse_pressed) {
+	//			if (place_meeting(x,y,oApples)) {
+					
+	//			}
+	//		}
+	//	break;
+	//}
+	
+	
+	//if (key_left) {
+		
+	//}
+	//if (instance_exists(po_NPC)) {
+	//	if (place_meeting(x,y,po_NPC)) {
+	//		target_type = CLASS.NPC;
+	//		//show_debug_message("NPC")
+	//	}
+	//	else {
+	//		target_type = CLASS.UNDEFINED;
+	//		//show_debug_message("UNDEFINED")
+	//	}
+	//}
+	//if (instance_exists(po_Produce)) {
+	//	if (place_meeting(x,y,po_Produce)) {
+	//		target_type = CLASS.PRODUCE;
+		
+	//	}
+	//}
 		
 }
 
